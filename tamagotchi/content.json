@@ -1,0 +1,41 @@
+{
+  "_comment": "Everything the pet says about you. Edit this, run `npm run build`, commit. Keep it SHORT — the dot matrix is 80x40 dots, which is 13 characters per line.",
+
+  "_handle": "Also the shell logo. 13 characters fits comfortably; longer and the letters shrink.",
+  "handle": "gogeorge",
+
+  "_theme": "Shell colour: \"bolt\" (sky blue, pink lightning), \"candy\" (pink), \"mint\" (pale green), \"noir\" (black) or \"sunset\" (orange). The screen follows the viewer's GitHub light/dark setting either way.",
+  "theme": "bolt",
+
+  "_nowPlaying": "The LIGHT screen, one entry per full cycle. title: 13 chars. sub: wraps to 2 lines of 13, so ~26 chars.",
+  "nowPlaying": [
+    {
+      "title": "CNF x PROMPTS",
+      "sub": "Grammars for system prompts"
+    },
+    {
+      "title": "UI COMPONENTS",
+      "sub": "Open source, help welcome"
+    },
+    {
+      "title": "BUSINESS MGMT",
+      "sub": "Dev by day designer by night"
+    }
+  ],
+
+  "_status": "The MEDICINE screen — what the pet needs. label: 13 chars. value: 2 lines of 13.",
+  "status": [
+    {
+      "label": "RESEARCHING",
+      "value": "Language CNF and LLM prompts"
+    },
+    {
+      "label": "COLLAB",
+      "value": "Open source UI component work"
+    },
+    {
+      "label": "WORK",
+      "value": "Open to remote and freelance"
+    }
+  ]
+}

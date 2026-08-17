@@ -1,0 +1,58 @@
+
+# Copy this to .github/workflows/ at the ROOT of your profile repo. GitHub only
+# reads workflows from the repository root, so it does nothing where it sits in
+# the collection repo - it is a template, not a live job.
+
+name: Refresh Tamagotchi
+
+on:
+  schedule:
+    # 06:20 UTC daily. Deliberately not 06:00: if you also run the DS workflow
+    # in the same repo, two jobs pushing within seconds of each other race and
+    # one fails on a non-fast-forward. Twenty minutes apart is plenty.
+    - cron: '20 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'content.json'
+      - 'scripts/**'
+      - '.github/workflows/refresh-tama.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-tama
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Render both modes
+        env:
+          # GH_PAT (classic, read:user) unlocks the real contribution calendar,
+          # which decides the pet's life stage. Without it the build still
+          # succeeds on public events, and the pet stays younger than it is.
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: node scripts/build.mjs
+
+      - name: Commit if the screens changed
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/tama-dark.svg assets/tama-light.svg
+          if git diff --staged --quiet; then
+            echo "No change."
+          else
+            git commit -m 'chore: refresh Tamagotchi screens'
+            git push
+          fi

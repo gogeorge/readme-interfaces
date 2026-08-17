@@ -1,0 +1,15 @@
+# Never commit a token. Every interface reads one from here.
+.env
+.env.*
+
+# Generated: `npm run preview` writes a multi-megabyte page of inlined SVGs.
+preview.html
+
+node_modules/
+
+# Editor and tool state. Kept here rather than relying on a global ignore,
+# so a contributor's local settings can't land in a public repo.
+.claude/
+.vscode/
+.idea/
+.DS_Store
